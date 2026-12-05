@@ -1,0 +1,171 @@
+/* spheral · caderno de leitura · tokens de design
+   uso: <html data-theme="meridiano"> (ou "compacta", "neon")
+   fontes: carregadas no <head> das páginas html */
+
+:root {
+  /* fontes · os três temas usam instrument sans na interface */
+  --font-ui: 'Instrument Sans', system-ui, sans-serif;
+
+  /* formas · valem para os três temas */
+  --radius-card: 0;        /* cartões, capas de livro, folha de papel */
+  --radius-control: 8px;   /* abas, botões, campos, seletores */
+  --grid-size: 48px;       /* quadriculado do fundo */
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+  --space-5: 24px; --space-6: 32px; --space-7: 48px;
+}
+
+/* tema compacta · rosé, bordô e dourado sobre preto-ameixa */
+[data-theme="compacta"] {
+  --bg: #0E0A14;
+  --surface: #17101F;
+  --surface-2: #221730;
+  --text: #F7F0F5;
+  --text-muted: #BBA9C9;
+  --text-faint: #4A3B5C;
+  --accent: #D4849F;
+  --accent-soft: #EBC4D2;
+  --accent-strong: #8E2347;     /* texto de destaque sobre o papel */
+  --violet: #8C7BAE;
+  --violet-soft: #BBAAD3;
+  --violet-deep: #3A2A52;
+  --highlight: #D6B97B;
+  --teal: #9FC4C0;
+  --danger: #C9606E;
+  --paper: #F7F0F5;
+  --paper-ink: #0E0A14;
+  --on-accent: #0E0A14;         /* texto sobre fundo accent */
+  --line: #F7F0F5;
+  --line-width: 1px;
+  --stitch-width: 1px;
+  --shadow-card: none;
+  --grid-line: rgba(247, 240, 245, 0.06);
+  --glow-1: rgba(212, 132, 159, 0.22);
+  --glow-2: rgba(140, 123, 174, 0.26);
+  --font-title: 'Caviar Dreams', 'Quicksand', sans-serif;
+  --font-title-weight: 400;
+  --font-label: 'EB Garamond', serif;
+  --label-bump: 2px;            /* a garamond é pequena: some 2px ao tamanho */
+}
+
+/* tema neon · rosa choque, violeta e verde ácido sobre preto-ameixa */
+[data-theme="neon"] {
+  --bg: #0E0A14;
+  --surface: #17101F;
+  --surface-2: #221730;
+  --text: #F7F0F5;
+  --text-muted: #BBA9C9;
+  --text-faint: #4A3B5C;
+  --accent: #FF2E97;
+  --accent-soft: #FF7AC0;
+  --accent-strong: #C2185B;
+  --violet: #9B5DE5;
+  --violet-soft: #C9A3FF;
+  --violet-deep: #4B1E78;
+  --highlight: #C6FF4D;         /* verde ácido */
+  --teal: #4DE1E1;
+  --amber: #FFB020;
+  --danger: #FF4D5E;
+  --paper: #F7F0F5;
+  --paper-ink: #0E0A14;
+  --on-accent: #0E0A14;
+  --line: #F7F0F5;
+  --line-width: 2px;
+  --stitch-width: 1.5px;
+  --shadow-card: 6px 6px 0 #FF2E97;  /* sombra dura, sem desfoque */
+  --grid-line: rgba(255, 46, 151, 0.12);
+  --glow-1: rgba(255, 46, 151, 0.22);
+  --glow-2: rgba(155, 93, 229, 0.26);
+  --font-title: 'Caviar Dreams', 'Quicksand', sans-serif;
+  --font-title-weight: 400;
+  --font-label: 'EB Garamond', serif;
+  --label-bump: 2px;
+}
+
+/* tema meridiano · o azul do spheral com o quadriculado da marca */
+[data-theme="meridiano"] {
+  --bg: #070B16;
+  --surface: #0E1526;
+  --surface-2: #141D33;
+  --text: #EEF3FF;
+  --text-muted: #9FB0D6;
+  --text-faint: #4A586B;
+  --accent: #7FA3FF;
+  --accent-soft: #A9C2FF;
+  --accent-strong: #3A5FD0;
+  --violet: #C096B2;            /* orquídea */
+  --violet-soft: #C9DAFF;
+  --violet-deep: #1E2B4D;
+  --highlight: #D9B8CC;
+  --teal: #4FD1A5;
+  --danger: #E5617A;
+  --paper: #EEF3FF;
+  --paper-ink: #070B16;
+  --on-accent: #070B16;
+  --line: #EEF3FF;
+  --line-width: 1px;
+  --stitch-width: 1px;
+  --shadow-card: none;
+  --grid-line: rgba(127, 163, 255, 0.08);
+  --glow-1: rgba(127, 163, 255, 0.22);
+  --glow-2: rgba(192, 150, 178, 0.26);
+  --font-title: 'Bricolage Grotesque', sans-serif;
+  --font-title-weight: 300;
+  --font-label: 'Spline Sans Mono', monospace;
+  --label-bump: -4px;           /* a mono é larga: tire 4px do tamanho (mínimo 11px) */
+}
+
+/* fundo das telas: quadriculado + dois brilhos suaves */
+.bg-spheral {
+  background:
+    linear-gradient(var(--grid-line) 1px, transparent 1px) 0 0 / var(--grid-size) var(--grid-size),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px) 0 0 / var(--grid-size) var(--grid-size),
+    radial-gradient(700px 500px at 0% 0%, var(--glow-1) 0%, transparent 65%),
+    radial-gradient(800px 600px at 100% 100%, var(--glow-2) 0%, transparent 65%),
+    var(--bg);
+  color: var(--text);
+  font-family: var(--font-ui);
+}
+
+/* tipografia */
+.title { font-family: var(--font-title); font-weight: var(--font-title-weight); line-height: 1; letter-spacing: 0; }
+.label { font-family: var(--font-label); }
+
+/* cartão: reto, linha fina, costura tracejada por dentro */
+.card {
+  background: var(--surface);
+  border: var(--line-width) solid var(--line);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  padding: var(--space-5);
+}
+.card--stitch { outline: var(--stitch-width) dashed color-mix(in srgb, var(--line) 45%, transparent); outline-offset: -8px; }
+
+/* controles: abas, botões, campos */
+.tab, .btn, .input {
+  height: 40px; padding: 0 18px;
+  border: var(--line-width) solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--surface); color: var(--text);
+  font-family: var(--font-label); font-size: max(11px, calc(15px + var(--label-bump))); font-weight: 500; cursor: pointer;
+}
+.tab[aria-selected="true"], .btn--primary { background: var(--accent); color: var(--on-accent); }
+.input { height: 48px; cursor: text; font-family: var(--font-ui); font-size: 15px; font-weight: 400; }
+
+/* barra de progresso listrada */
+.progress { height: 12px; border: var(--line-width) solid var(--line); background: var(--surface); }
+.progress > span {
+  display: block; height: 100%;
+  background: repeating-linear-gradient(135deg, var(--accent) 0 6px, var(--accent-strong) 6px 12px);
+}
+
+/* nota em estrelas e favorito em coração */
+.star { color: var(--accent); }
+.star--empty { color: var(--text-muted); }
+.heart-fav { color: var(--accent); }
+
+/* folha de papel do caderno: clara, com pauta e margem */
+.paper {
+  background: var(--paper); color: var(--paper-ink);
+  background-image: repeating-linear-gradient(transparent 0 31px, color-mix(in srgb, var(--accent) 35%, transparent) 31px 32px);
+  border-left: 2px solid var(--accent);
+}

@@ -1,0 +1,53 @@
+import { useState } from 'react'
+import { createRoot } from 'react-dom/client'
+import './styles/tokens.css'
+import './styles/componentes.css'
+import { Abas } from './components/Abas.jsx'
+import { Botao } from './components/Botao.jsx'
+import { Campo, Seletor } from './components/Campo.jsx'
+import { Cartao } from './components/Cartao.jsx'
+import { Estrelas } from './components/Estrelas.jsx'
+
+// contagens de exemplo, apenas para a demonstração
+const FILTROS = [
+  ['todos', 12], ['favoritos', 3], ['lendo', 2], ['quero ler', 4], ['lidos', 5], ['relendo', 1], ['abandonei', 0],
+].map(([rotulo, contagem]) => ({ id: rotulo, rotulo, contagem }))
+
+function Demo() {
+  const [ativa, setAtiva] = useState('favoritos')
+  const [nota, setNota] = useState(4)
+  return (
+    <main className="demo bg-spheral">
+      <div className="demo__conteudo">
+        <h1 className="title">componentes</h1>
+        <Cartao>
+          <h2 className="title">abas</h2>
+          <Abas rotulo="filtros da estante" abas={FILTROS} ativa={ativa} aoMudar={setAtiva} />
+        </Cartao>
+        <Cartao>
+          <h2 className="title">botões</h2>
+          <div className="demo__linha">
+            <Botao variante="principal">+ novo livro</Botao>
+            <Botao>cancelar</Botao>
+          </div>
+        </Cartao>
+        <Cartao>
+          <h2 className="title">campos e seletores</h2>
+          <div className="demo__linha">
+            <Campo rotulo="buscar" placeholder="título ou autoria" />
+            <Seletor rotulo="ordenar" opcoes={['mais recentes', 'título', 'nota']} />
+          </div>
+        </Cartao>
+        <Cartao costura>
+          <h2 className="title">cartão com costura e nota em estrelas</h2>
+          <div className="demo__linha">
+            <Estrelas valor={nota} aoMudar={setNota} />
+            <Estrelas valor={2} />
+          </div>
+        </Cartao>
+      </div>
+    </main>
+  )
+}
+
+createRoot(document.getElementById('raiz')).render(<Demo />)
