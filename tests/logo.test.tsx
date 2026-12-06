@@ -1,10 +1,10 @@
 import { afterEach, expect, test } from 'vitest'
 import { cleanup, render, screen } from '@testing-library/react'
-import { Logo } from '../src/components/Logo.jsx'
+import { Logo, type VarianteLogo } from '../src/components/Logo'
 
 afterEach(cleanup)
 
-test.each([
+test.each<[VarianteLogo, string]>([
   ['vertical', '-10 -6 474 340'],
   ['horizontal', '-6 -6 615 162'],
   ['simbolo', '0 0 64 64'],
@@ -17,7 +17,7 @@ test.each([
 
 test('logo padrão é a vertical e tem o nome desenhado em 7 letras', () => {
   const { container } = render(<Logo />)
-  expect(container.querySelector('svg').getAttribute('viewBox')).toBe('-10 -6 474 340')
+  expect(container.querySelector('svg')?.getAttribute('viewBox')).toBe('-10 -6 474 340')
   expect(container.querySelectorAll('.logo__letras path')).toHaveLength(7)
 })
 

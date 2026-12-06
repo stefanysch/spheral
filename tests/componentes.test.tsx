@@ -1,10 +1,10 @@
 import { afterEach, expect, test, vi } from 'vitest'
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
-import { Botao } from '../src/components/Botao.jsx'
-import { Campo, Seletor } from '../src/components/Campo.jsx'
-import { Abas } from '../src/components/Abas.jsx'
-import { Cartao } from '../src/components/Cartao.jsx'
-import { Estrelas } from '../src/components/Estrelas.jsx'
+import { Botao } from '../src/components/Botao'
+import { Campo, Seletor } from '../src/components/Campo'
+import { Abas } from '../src/components/Abas'
+import { Cartao } from '../src/components/Cartao'
+import { Estrelas } from '../src/components/Estrelas'
 
 afterEach(cleanup)
 
@@ -16,7 +16,7 @@ const abas = [
 
 test('botão não envia formulário por padrão e aceita a variante principal', () => {
   render(<><Botao>cancelar</Botao><Botao variante="principal">salvar</Botao></>)
-  expect(screen.getByText('cancelar').type).toBe('button')
+  expect((screen.getByText('cancelar') as HTMLButtonElement).type).toBe('button')
   expect(screen.getByText('cancelar').className).toBe('btn')
   expect(screen.getByText('salvar').className).toBe('btn btn--primary')
 })
@@ -24,7 +24,7 @@ test('botão não envia formulário por padrão e aceita a variante principal', 
 test('campo e seletor são encontrados pelo rótulo', () => {
   render(<><Campo rotulo="título" /><Seletor rotulo="ordenar" opcoes={['recentes', 'a–z']} /></>)
   expect(screen.getByLabelText('título').className).toBe('input')
-  expect(screen.getByLabelText('ordenar').options).toHaveLength(2)
+  expect((screen.getByLabelText('ordenar') as HTMLSelectElement).options).toHaveLength(2)
 })
 
 test('abas mostram contagem, inclusive zero, e marcam a ativa', () => {
@@ -44,7 +44,7 @@ test('setas do teclado trocam de aba e dão a volta', () => {
 
 test('cartão com costura', () => {
   const { container } = render(<Cartao costura>oi</Cartao>)
-  expect(container.firstChild.className).toBe('card card--stitch')
+  expect((container.firstChild as HTMLElement).className).toBe('card card--stitch')
 })
 
 test.each([[3, 3], [9, 5], [-2, 0], [3.6, 4], [undefined, 0], [NaN, 0]])(

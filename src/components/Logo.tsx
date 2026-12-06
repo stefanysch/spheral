@@ -1,5 +1,5 @@
 // logo oficial do spheral. a cor vem do tema (`--accent`), via currentColor.
-const LETRAS = [
+const LETRAS: [number, string][] = [
   [0, 'M52 48C46 41 38 38 30 38C16 38 8 46 8 54C8 64 18 67 30 70C44 73 52 77 52 87C52 97 42 102 30 102C20 102 12 98 6 91'],
   [70, 'M8 40V140M8 70C8 52 18 40 36 40C52 40 62 52 62 70C62 88 52 100 36 100C18 100 8 88 8 70'],
   [146, 'M8 0V100M8 70C8 50 20 40 34 40C48 40 54 50 54 66V100'],
@@ -8,9 +8,13 @@ const LETRAS = [
   [360, 'M58 40V100M58 70C58 52 48 40 32 40C16 40 6 52 6 70C6 88 16 100 32 100C48 100 58 88 58 70'],
   [438, 'M8 0V100'],
 ]
+import type { ReactElement } from 'react'
+
+export type VarianteLogo = 'vertical' | 'horizontal' | 'simbolo'
+
 const FAISCA = 'M0 -1C.12 -.28 .28 -.12 1 0C.28 .12 .12 .28 0 1C-.12 .28 -.28 .12 -1 0C-.28 -.12 -.12 -.28 0 -1Z'
 
-function Simbolo({ traco = 3 }) {
+function Simbolo({ traco = 3 }: { traco?: number }) {
   return (
     <>
       <g fill="none" stroke="currentColor" strokeWidth={traco} strokeLinecap="round">
@@ -22,7 +26,7 @@ function Simbolo({ traco = 3 }) {
   )
 }
 
-function Letras({ transform }) {
+function Letras({ transform }: { transform: string }) {
   return (
     <g className="logo__letras" transform={transform} fill="none" stroke="currentColor" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round">
       {LETRAS.map(([x, d]) => <path key={x} transform={`translate(${x} 0)`} d={d} />)}
@@ -30,7 +34,7 @@ function Letras({ transform }) {
   )
 }
 
-const VARIANTES = {
+const VARIANTES: Record<VarianteLogo, { caixa: string; corpo: ReactElement }> = {
   vertical: {
     caixa: '-10 -6 474 340',
     corpo: (
@@ -52,7 +56,7 @@ const VARIANTES = {
   simbolo: { caixa: '0 0 64 64', corpo: <Simbolo /> },
 }
 
-export function Logo({ variante = 'vertical', largura = 360 }) {
+export function Logo({ variante = 'vertical', largura = 360 }: { variante?: VarianteLogo; largura?: number }) {
   const { caixa, corpo } = VARIANTES[variante]
   return (
     <svg className="logo" xmlns="http://www.w3.org/2000/svg" viewBox={caixa} width={largura} role="img" aria-label="spheral">

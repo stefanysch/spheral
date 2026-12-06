@@ -2,17 +2,17 @@ import { useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import './styles/tokens.css'
 import './styles/componentes.css'
-import { Abas } from './components/Abas.jsx'
-import { Botao } from './components/Botao.jsx'
-import { Campo, Seletor } from './components/Campo.jsx'
-import { Cartao } from './components/Cartao.jsx'
-import { Estrelas } from './components/Estrelas.jsx'
-import { Logo } from './components/Logo.jsx'
+import { Abas, type Aba } from './components/Abas'
+import { Botao } from './components/Botao'
+import { Campo, Seletor } from './components/Campo'
+import { Cartao } from './components/Cartao'
+import { Estrelas } from './components/Estrelas'
+import { Logo } from './components/Logo'
 
 // contagens de exemplo, apenas para a demonstração
-const FILTROS = [
+const FILTROS: Aba[] = ([
   ['todos', 12], ['favoritos', 3], ['lendo', 2], ['quero ler', 4], ['lidos', 5], ['relendo', 1], ['abandonei', 0],
-].map(([rotulo, contagem]) => ({ id: rotulo, rotulo, contagem }))
+] as [string, number][]).map(([rotulo, contagem]) => ({ id: rotulo, rotulo, contagem }))
 
 function Demo() {
   const [ativa, setAtiva] = useState('favoritos')
@@ -59,4 +59,4 @@ function Demo() {
   )
 }
 
-createRoot(document.getElementById('raiz')).render(<Demo />)
+createRoot(document.getElementById('raiz') as HTMLElement).render(<Demo />)

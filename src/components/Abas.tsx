@@ -1,10 +1,24 @@
-export function Abas({ rotulo, abas, ativa, aoMudar }) {
-  function aoTeclar(evento, indice) {
-    const passo = { ArrowRight: 1, ArrowLeft: -1 }[evento.key]
+import type { KeyboardEvent } from 'react'
+
+export type Aba = { id: string; rotulo: string; contagem?: number }
+
+type Props = {
+  rotulo: string
+  abas: Aba[]
+  ativa: string
+  aoMudar: (id: string) => void
+}
+
+const PASSOS: Record<string, number> = { ArrowRight: 1, ArrowLeft: -1 }
+
+export function Abas({ rotulo, abas, ativa, aoMudar }: Props) {
+  function aoTeclar(evento: KeyboardEvent<HTMLButtonElement>, indice: number) {
+    const passo = PASSOS[evento.key]
     if (!passo) return
     evento.preventDefault()
     const proximo = (indice + passo + abas.length) % abas.length
-    evento.currentTarget.parentElement.children[proximo].focus()
+    const irmaos = evento.currentTarget.parentElement?.children
+    ;(irmaos?.[proximo] as HTMLElement | undefined)?.focus()
     aoMudar(abas[proximo].id)
   }
 

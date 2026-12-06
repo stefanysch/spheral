@@ -1,9 +1,14 @@
 const POSICOES = [1, 2, 3, 4, 5]
 
-export function Estrelas({ valor, aoMudar }) {
-  const nota = Math.min(5, Math.max(0, Math.round(valor) || 0))
-  const classe = (n) => (n <= nota ? 'star' : 'star star--empty')
-  const simbolo = (n) => (n <= nota ? '★' : '☆')
+type Props = {
+  valor?: number
+  aoMudar?: (nota: number) => void
+}
+
+export function Estrelas({ valor, aoMudar }: Props) {
+  const nota = Math.min(5, Math.max(0, Math.round(valor ?? 0) || 0))
+  const classe = (n: number) => (n <= nota ? 'star' : 'star star--empty')
+  const simbolo = (n: number) => (n <= nota ? '★' : '☆')
 
   if (!aoMudar) {
     return (

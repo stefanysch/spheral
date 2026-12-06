@@ -1,6 +1,7 @@
 import { useId } from 'react'
+import type { InputHTMLAttributes, SelectHTMLAttributes } from 'react'
 
-export function Campo({ rotulo, ...props }) {
+export function Campo({ rotulo, ...props }: InputHTMLAttributes<HTMLInputElement> & { rotulo: string }) {
   const id = useId()
   return (
     <div className="campo">
@@ -10,7 +11,7 @@ export function Campo({ rotulo, ...props }) {
   )
 }
 
-export function Seletor({ rotulo, opcoes, ...props }) {
+export function Seletor({ rotulo, opcoes, ...props }: SelectHTMLAttributes<HTMLSelectElement> & { rotulo: string; opcoes: string[] }) {
   const id = useId()
   return (
     <div className="campo">
