@@ -18,13 +18,10 @@ body { margin: 0; background: var(--bg); }
 .estrelas { display: inline-flex; gap: var(--space-1); font-size: 24px; line-height: 1; }
 .estrelas__botao { padding: 0; border: 0; background: none; font: inherit; cursor: pointer; }
 
-.logo { max-width: 60vw; height: auto; fill: none; stroke-width: 1.5; }
-.logo__esfera { stroke: var(--accent); }
-.logo__orbita { stroke: var(--violet); }
-.logo__ponto { fill: var(--highlight); stroke: none; }
+.logo { display: block; max-width: 80vw; height: auto; color: var(--accent); }
 
-.inicio { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-5); }
-.inicio h1 { margin: 0; font-size: 64px; }
+.inicio { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+.inicio__marca { margin: 0; line-height: 0; }
 
 .demo { min-height: 100vh; padding: var(--space-7) var(--space-5); }
 .demo__conteudo { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: var(--space-5); }

@@ -7,6 +7,7 @@ import { Botao } from './components/Botao.jsx'
 import { Campo, Seletor } from './components/Campo.jsx'
 import { Cartao } from './components/Cartao.jsx'
 import { Estrelas } from './components/Estrelas.jsx'
+import { Logo } from './components/Logo.jsx'
 
 // contagens de exemplo, apenas para a demonstração
 const FILTROS = [
@@ -20,6 +21,14 @@ function Demo() {
     <main className="demo bg-spheral">
       <div className="demo__conteudo">
         <h1 className="title">componentes</h1>
+        <Cartao>
+          <h2 className="title">logo</h2>
+          <div className="demo__linha">
+            <Logo variante="vertical" largura={200} />
+            <Logo variante="horizontal" largura={260} />
+            <Logo variante="simbolo" largura={64} />
+          </div>
+        </Cartao>
         <Cartao>
           <h2 className="title">abas</h2>
           <Abas rotulo="filtros da estante" abas={FILTROS} ativa={ativa} aoMudar={setAtiva} />
