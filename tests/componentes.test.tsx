@@ -47,19 +47,44 @@ test('cartão com costura', () => {
   expect((container.firstChild as HTMLElement).className).toBe('card card--stitch')
 })
 
-test.each([[3, 3], [9, 5], [-2, 0], [3.6, 4], [undefined, 0], [NaN, 0]])(
-  'estrelas com valor %s enchem %i de 5',
-  (valor, cheias) => {
-    const { container } = render(<Estrelas valor={valor} />)
-    expect(container.querySelectorAll('.star')).toHaveLength(5)
-    expect(container.querySelectorAll('.star:not(.star--empty)')).toHaveLength(cheias)
-    expect(screen.getByRole('img').getAttribute('aria-label')).toBe(`nota: ${cheias} de 5`)
-  },
-)
+test.each<[number | undefined, number, number, string]>([
+  // valor, estrelas cheias, meias estrelas, texto falado
+  [3, 3, 0, '3'],
+  [9, 5, 0, '5'],
+  [-2, 0, 0, '0'],
+  [2.5, 2, 1, '2,5'],
+  [3.6, 3, 1, '3,5'],
+  [3.2, 3, 0, '3'],
+  [3.8, 4, 0, '4'],
+  [0.5, 0, 1, '0,5'],
+  [undefined, 0, 0, '0'],
+  [NaN, 0, 0, '0'],
+])('estrelas com valor %s mostram %i cheias e %i meia', (valor, cheias, meias, falado) => {
+  const { container } = render(<Estrelas valor={valor} />)
+  expect(container.querySelectorAll('.star')).toHaveLength(5)
+  expect(container.querySelectorAll('.star:not(.star--empty):not(.star--half)')).toHaveLength(cheias)
+  expect(container.querySelectorAll('.star--half')).toHaveLength(meias)
+  expect(container.querySelectorAll('.star--empty')).toHaveLength(5 - cheias - meias)
+  expect(screen.getByRole('img').getAttribute('aria-label')).toBe(`nota: ${falado} de 5`)
+})
 
-test('estrelas clicáveis informam a nota escolhida', () => {
+test('estrelas clicáveis têm dez botões, de meia em meia', () => {
+  render(<Estrelas valor={1} aoMudar={() => {}} />)
+  const nomes = screen.getAllByRole('button').map((b) => b.getAttribute('aria-label'))
+  expect(nomes).toEqual(['0,5 estrela', '1 estrela', '1,5 estrelas', '2 estrelas', '2,5 estrelas', '3 estrelas', '3,5 estrelas', '4 estrelas', '4,5 estrelas', '5 estrelas'])
+})
+
+test('estrelas clicáveis informam a nota escolhida, inteira ou meia', () => {
   const aoMudar = vi.fn()
   render(<Estrelas valor={1} aoMudar={aoMudar} />)
   fireEvent.click(screen.getByLabelText('4 estrelas'))
-  expect(aoMudar).toHaveBeenCalledWith(4)
+  expect(aoMudar).toHaveBeenLastCalledWith(4)
+  fireEvent.click(screen.getByLabelText('3,5 estrelas'))
+  expect(aoMudar).toHaveBeenLastCalledWith(3.5)
+})
+
+test('estrelas clicáveis marcam o botão da nota atual', () => {
+  render(<Estrelas valor={3.5} aoMudar={() => {}} />)
+  expect(screen.getByLabelText('3,5 estrelas').getAttribute('aria-pressed')).toBe('true')
+  expect(screen.getByLabelText('4 estrelas').getAttribute('aria-pressed')).toBe('false')
 })

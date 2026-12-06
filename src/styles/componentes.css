@@ -15,8 +15,21 @@ body { margin: 0; background: var(--bg); }
 
 .card { color: var(--text); }
 
-.estrelas { display: inline-flex; gap: var(--space-1); font-size: 24px; line-height: 1; }
-.estrelas__botao { padding: 0; border: 0; background: none; font: inherit; cursor: pointer; }
+.estrelas { display: inline-flex; gap: var(--space-1); line-height: 0; }
+.estrelas__estrela { position: relative; display: inline-flex; }
+.estrelas__metade { position: absolute; top: 0; bottom: 0; width: 50%; padding: 0; border: 0; background: none; cursor: pointer; }
+.estrelas__metade--esquerda { left: 0; }
+.estrelas__metade--direita { right: 0; }
+
+.progresso { display: flex; flex-direction: column; gap: var(--space-2); }
+.progresso__texto { margin: 0; font-size: max(11px, calc(13px + var(--label-bump))); color: var(--text-muted); }
+
+.coracao { font-size: 24px; line-height: 1; }
+.coracao--botao { padding: 0; border: 0; background: none; cursor: pointer; }
+
+.capa { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-3); width: 160px; aspect-ratio: 2 / 3; padding: var(--space-4); border: var(--line-width) solid var(--line); border-radius: var(--radius-card); background: var(--surface-2); color: var(--accent); }
+.capa__titulo { font-size: 21px; text-align: center; color: var(--text); overflow-wrap: anywhere; }
+.capa__selo { position: absolute; top: var(--space-2); right: var(--space-2); font-size: 20px; line-height: 1; }
 
 .logo { display: block; max-width: 80vw; height: auto; color: var(--accent); }
 
@@ -35,4 +48,5 @@ body { margin: 0; background: var(--bg); }
 .demo__conteudo { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: var(--space-5); }
 .demo h1 { margin: 0; font-size: 64px; }
 .demo h2 { margin: 0 0 var(--space-4); font-size: 21px; }
+.demo__bloco { flex: 1 1 240px; }
 .demo__linha { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }

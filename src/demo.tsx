@@ -6,7 +6,10 @@ import { Abas, type Aba } from './components/Abas'
 import { Botao } from './components/Botao'
 import { Campo, Seletor } from './components/Campo'
 import { Cartao } from './components/Cartao'
+import { Capa } from './components/Capa'
+import { Coracao } from './components/Coracao'
 import { Estrelas } from './components/Estrelas'
+import { Progresso } from './components/Progresso'
 import { Logo } from './components/Logo'
 
 // contagens de exemplo, apenas para a demonstração
@@ -16,7 +19,8 @@ const FILTROS: Aba[] = ([
 
 function Demo() {
   const [ativa, setAtiva] = useState('favoritos')
-  const [nota, setNota] = useState(4)
+  const [nota, setNota] = useState(3.5)
+  const [favorito, setFavorito] = useState(true)
   return (
     <main className="demo bg-spheral">
       <div className="demo__conteudo">
@@ -51,7 +55,23 @@ function Demo() {
           <h2 className="title">cartão com costura e nota em estrelas</h2>
           <div className="demo__linha">
             <Estrelas valor={nota} aoMudar={setNota} />
-            <Estrelas valor={2} />
+            <Estrelas valor={2.5} />
+            <Estrelas valor={0} />
+          </div>
+        </Cartao>
+        <Cartao>
+          <h2 className="title">progresso e favorito</h2>
+          <div className="demo__linha">
+            <div className="demo__bloco"><Progresso paginaAtual={186} totalPaginas={300} /></div>
+            <Coracao ativo={favorito} aoMudar={setFavorito} />
+            <Coracao ativo={false} />
+          </div>
+        </Cartao>
+        <Cartao>
+          <h2 className="title">capas</h2>
+          <div className="demo__linha">
+            <Capa titulo="dom casmurro" favorito />
+            <Capa titulo="o cortiço" />
           </div>
         </Cartao>
       </div>
