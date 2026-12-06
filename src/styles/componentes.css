@@ -20,8 +20,16 @@ body { margin: 0; background: var(--bg); }
 
 .logo { display: block; max-width: 80vw; height: auto; color: var(--accent); }
 
-.inicio { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
-.inicio__marca { margin: 0; line-height: 0; }
+.entrada { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-6); padding: var(--space-5); }
+.entrada__cartao { width: 400px; max-width: 100%; display: flex; flex-direction: column; gap: var(--space-4); }
+.entrada__titulo { margin: 0; font-size: 30px; }
+.formulario { display: flex; flex-direction: column; gap: var(--space-4); }
+.erro, .aviso { margin: 0; font-size: 13px; }
+.erro { color: var(--danger); }
+.aviso { color: var(--teal); }
+
+.estante { min-height: 100vh; display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-4); padding: var(--space-7) var(--space-5); }
+.estante h1 { margin: 0; font-size: 64px; }
 
 .demo { min-height: 100vh; padding: var(--space-7) var(--space-5); }
 .demo__conteudo { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: var(--space-5); }

@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="imagens/spheral.png" alt="tela inicial do spheral: a logo, um planeta com órbita e uma faísca, e o nome, sobre fundo quadriculado azul-noite" width="720">
+  <img src="imagens/spheral.png" alt="tela de entrada do spheral: a logo e o formulário de e-mail e senha sobre fundo quadriculado azul-noite" width="720">
 </p>
 
 # spheral

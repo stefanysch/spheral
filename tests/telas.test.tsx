@@ -1,17 +1,6 @@
 import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { afterEach, expect, test } from 'vitest'
-import { cleanup, render, screen } from '@testing-library/react'
-import { Inicio } from '../src/Inicio'
-
-afterEach(cleanup)
-
-test('tela inicial mostra só a logo, com o nome "spheral"', () => {
-  const { container } = render(<Inicio />)
-  expect(screen.getByRole('heading', { level: 1, name: 'spheral' })).toBeTruthy()
-  expect(container.querySelectorAll('svg.logo')).toHaveLength(1)
-  expect(container.querySelectorAll('button, a, input, nav')).toHaveLength(0)
-})
+import { expect, test } from 'vitest'
 
 test('nenhuma cor ou fonte solta em src/', () => {
   const arquivos = readdirSync('src', { recursive: true, encoding: 'utf8' }).filter((nome) => /\.(tsx?|css)$/.test(nome) && !nome.endsWith('tokens.css'))
