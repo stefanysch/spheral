@@ -11,8 +11,10 @@
     "test": "tsc --noEmit && vitest run"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.120.0",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.7"
   },
   "devDependencies": {
     "@testing-library/react": "^16.3.3",
