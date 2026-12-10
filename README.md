@@ -11,7 +11,7 @@ a ideia é simples: terminar um livro sem perder o trecho que marcou, a teoria q
 ## o que vem por aí
 
 - **sua estante:** o que está lendo, o que quer ler, os lidos, os favoritos e até os abandonados
-- **um caderno para cada livro:** trechos, ideias, dúvidas, emoções, personagens e plot twists
+- **um caderno para cada livro:** trechos, emoções, teorias, palavras novas e bilhetinhos pessoais
 - **o clima da leitura:** como você estava se sentindo, onde estava lendo e que música tocava
 - **seu progresso:** a página em que parou e quanto falta
 

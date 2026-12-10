@@ -41,6 +41,10 @@ const pronta = () => screen.findByRole('heading', { level: 2, name: 'dom casmurr
 const abrir = () => render(<MemoryRouter><Estante /></MemoryRouter>)
 const titulos = () => screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent)
 const cartao = (titulo: string) => screen.getByRole('heading', { level: 2, name: titulo }).closest('article') as HTMLElement
+const escolher = (rotulo: string, opcao: string) => {
+  fireEvent.click(screen.getByRole('combobox', { name: rotulo }))
+  fireEvent.click(screen.getByRole('option', { name: opcao }))
+}
 const preencher = (rotulo: string, valor: string) => fireEvent.change(screen.getByLabelText(rotulo), { target: { value: valor } })
 
 beforeEach(() => {
@@ -103,9 +107,9 @@ test('a busca acha por título ou autoria, sem ligar para acento e maiúscula', 
 test('ordenar por título e por nota', async () => {
   abrir()
   await pronta()
-  fireEvent.change(screen.getByLabelText('ordenar'), { target: { value: 'título' } })
+  escolher('ordenar', 'título')
   expect(titulos()).toEqual(['dom casmurro', 'memórias póstumas', 'o cortiço', 'vidas secas'])
-  fireEvent.change(screen.getByLabelText('ordenar'), { target: { value: 'nota' } })
+  escolher('ordenar', 'nota')
   expect(titulos()).toEqual(['o cortiço', 'memórias póstumas', 'dom casmurro', 'vidas secas'])
 })
 
@@ -220,4 +224,15 @@ test('sair chama o login', async () => {
   abrir()
   fireEvent.click(await screen.findByRole('button', { name: 'sair' }))
   expect(sair).toHaveBeenCalledOnce()
+})
+
+test('ao editar, escolher relendo zera o campo da página', async () => {
+  abrir()
+  await pronta()
+  fireEvent.click(within(cartao('dom casmurro')).getByRole('button', { name: 'editar' }))
+  const janela = within(screen.getByRole('dialog', { name: 'editar livro' }))
+  expect((janela.getByLabelText('parei na página') as HTMLInputElement).value).toBe('186')
+  fireEvent.click(janela.getByRole('combobox', { name: 'situação' }))
+  fireEvent.click(janela.getByRole('option', { name: 'relendo' }))
+  expect((janela.getByLabelText('parei na página') as HTMLInputElement).value).toBe('0')
 })

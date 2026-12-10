@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { Botao } from '../components/Botao'
-import { Campo, Seletor } from '../components/Campo'
+import { Campo } from '../components/Campo'
+import { Seletor } from '../components/Seletor'
 import { validarLivro } from '../livros/regras'
 import { SITUACOES, type Livro, type NovoLivro, type Situacao } from '../livros/tipos'
 
@@ -51,9 +52,13 @@ export function FormularioLivro({ livro, aoSalvar, aoCancelar }: Props) {
       <Campo rotulo="autoria" value={autoria} onChange={(e) => setAutoria(e.target.value)} />
       <div className="formulario__par">
         <Campo rotulo="total de páginas" type="number" inputMode="numeric" min={1} value={total} onChange={(e) => setTotal(e.target.value)} />
-        <Campo rotulo="página atual" type="number" inputMode="numeric" min={0} value={pagina} onChange={(e) => setPagina(e.target.value)} />
+        <Campo rotulo="parei na página" type="number" inputMode="numeric" min={0} value={pagina} onChange={(e) => setPagina(e.target.value)} />
       </div>
-      <Seletor rotulo="situação" opcoes={[...SITUACOES]} value={situacao} onChange={(e) => setSituacao(e.target.value as Situacao)} />
+      <Seletor rotulo="situação" opcoes={[...SITUACOES]} valor={situacao} aoMudar={(nova) => {
+          setSituacao(nova as Situacao)
+          // releitura começa do zero
+          if (livro && nova === 'relendo') setPagina('0')
+        }} />
       {erros.length > 0 && (
         <ul role="alert" className="erro lista-erros">
           {erros.map((erro) => <li key={erro}>{erro}</li>)}

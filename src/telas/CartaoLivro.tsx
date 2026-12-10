@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { Botao } from '../components/Botao'
 import { Capa } from '../components/Capa'
 import { Estrelas } from '../components/Estrelas'
@@ -9,7 +10,7 @@ type Props = { livro: Livro; indice?: number; aoEditar: () => void; aoExcluir: (
 export function CartaoLivro({ livro, indice = 0, aoEditar, aoExcluir }: Props) {
   return (
     <article className="cartao-livro" data-situacao={livro.situacao} style={{ '--i': Math.min(indice, 12) } as React.CSSProperties}>
-      <div className="cartao-livro__capa"><Capa titulo={livro.titulo} favorito={livro.favorito} /></div>
+      <Link to={`/livros/${livro.id}`} className="cartao-livro__capa" aria-label={`abrir o caderno de ${livro.titulo}`}><Capa titulo={livro.titulo} favorito={livro.favorito} /></Link>
       <h2 className="so-leitor">{livro.titulo}</h2>
       {livro.autoria && <p className="cartao-livro__autoria">{livro.autoria}</p>}
       <span className="label cartao-livro__situacao">{livro.situacao}</span>

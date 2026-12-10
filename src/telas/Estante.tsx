@@ -3,7 +3,8 @@ import { sair } from '../auth/servico'
 import type { Aba } from '../components/Abas'
 import { BarraLateral } from '../components/BarraLateral'
 import { Botao } from '../components/Botao'
-import { Campo, Seletor } from '../components/Campo'
+import { Campo } from '../components/Campo'
+import { Seletor } from '../components/Seletor'
 import { Dialogo } from '../components/Dialogo'
 import { Numero } from '../components/Numero'
 import { Sumario } from '../components/Sumario'
@@ -142,7 +143,7 @@ export function Estante() {
         )}
         <div className="estante__ferramentas">
           <Campo rotulo="buscar" type="search" placeholder="título ou autoria" value={busca} onChange={(e) => setBusca(e.target.value)} />
-          <Seletor rotulo="ordenar" opcoes={ORDENACOES} value={ordem} onChange={(e) => setOrdem(e.target.value)} />
+          <Seletor rotulo="ordenar" opcoes={ORDENACOES} valor={ordem} aoMudar={setOrdem} />
           <Botao variante="principal" onClick={() => setJanela({ tipo: 'novo' })}>+ novo livro</Botao>
         </div>
 

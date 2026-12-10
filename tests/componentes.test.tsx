@@ -1,7 +1,8 @@
 import { afterEach, expect, test, vi } from 'vitest'
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { Botao } from '../src/components/Botao'
-import { Campo, Seletor } from '../src/components/Campo'
+import { Campo } from '../src/components/Campo'
+import { Seletor } from '../src/components/Seletor'
 import { Abas } from '../src/components/Abas'
 import { Cartao } from '../src/components/Cartao'
 import { Estrelas } from '../src/components/Estrelas'
@@ -22,9 +23,9 @@ test('botão não envia formulário por padrão e aceita a variante principal', 
 })
 
 test('campo e seletor são encontrados pelo rótulo', () => {
-  render(<><Campo rotulo="título" /><Seletor rotulo="ordenar" opcoes={['recentes', 'a–z']} /></>)
+  render(<><Campo rotulo="título" /><Seletor rotulo="ordenar" opcoes={['recentes', 'a–z']} valor="recentes" aoMudar={() => {}} /></>)
   expect(screen.getByLabelText('título').className).toBe('input')
-  expect((screen.getByLabelText('ordenar') as HTMLSelectElement).options).toHaveLength(2)
+  expect(screen.getByLabelText('ordenar').textContent).toBe('recentes')
 })
 
 test('abas mostram contagem, inclusive zero, e marcam a ativa', () => {
@@ -68,23 +69,29 @@ test.each<[number | undefined, number, number, string]>([
   expect(screen.getByRole('img').getAttribute('aria-label')).toBe(`nota: ${falado} de 5`)
 })
 
-test('estrelas clicáveis têm dez botões, de meia em meia', () => {
-  render(<Estrelas valor={1} aoMudar={() => {}} />)
-  const nomes = screen.getAllByRole('button').map((b) => b.getAttribute('aria-label'))
-  expect(nomes).toEqual(['0,5 estrela', '1 estrela', '1,5 estrelas', '2 estrelas', '2,5 estrelas', '3 estrelas', '3,5 estrelas', '4 estrelas', '4,5 estrelas', '5 estrelas'])
+test('estrelas clicáveis têm um botão por estrela', () => {
+  render(<Estrelas valor={0} aoMudar={() => {}} />)
+  const nomes = screen.getAllByRole('button').map((botao) => botao.getAttribute('aria-label'))
+  expect(nomes).toEqual(['1 estrela', '2 estrelas', '3 estrelas', '4 estrelas', '5 estrelas'])
 })
 
-test('estrelas clicáveis informam a nota escolhida, inteira ou meia', () => {
+test.each([
+  // nota atual, estrela clicada, nova nota
+  [0, '4 estrelas', 4],
+  [4, '4 estrelas', 3.5],
+  [3.5, '4 estrelas', 4],
+  [3.5, '2 estrelas', 2],
+  [1, '1 estrela', 0.5],
+])('com nota %s, clicar em %s dá %s', (valor, nome, esperado) => {
   const aoMudar = vi.fn()
-  render(<Estrelas valor={1} aoMudar={aoMudar} />)
-  fireEvent.click(screen.getByLabelText('4 estrelas'))
-  expect(aoMudar).toHaveBeenLastCalledWith(4)
-  fireEvent.click(screen.getByLabelText('3,5 estrelas'))
-  expect(aoMudar).toHaveBeenLastCalledWith(3.5)
+  render(<Estrelas valor={valor} aoMudar={aoMudar} />)
+  fireEvent.click(screen.getByRole('button', { name: nome }))
+  expect(aoMudar).toHaveBeenCalledWith(esperado)
 })
 
-test('estrelas clicáveis marcam o botão da nota atual', () => {
+test('estrelas clicáveis falam a nota atual e marcam a estrela dela', () => {
   render(<Estrelas valor={3.5} aoMudar={() => {}} />)
-  expect(screen.getByLabelText('3,5 estrelas').getAttribute('aria-pressed')).toBe('true')
-  expect(screen.getByLabelText('4 estrelas').getAttribute('aria-pressed')).toBe('false')
+  expect(screen.getByRole('group', { name: 'nota do livro: 3,5 de 5' })).toBeTruthy()
+  expect(screen.getByRole('button', { name: '4 estrelas' }).getAttribute('aria-pressed')).toBe('true')
+  expect(screen.getByRole('button', { name: '3 estrelas' }).getAttribute('aria-pressed')).toBe('false')
 })

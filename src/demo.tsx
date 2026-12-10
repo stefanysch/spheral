@@ -4,7 +4,8 @@ import './styles/tokens.css'
 import './styles/componentes.css'
 import { Abas, type Aba } from './components/Abas'
 import { Botao } from './components/Botao'
-import { Campo, Seletor } from './components/Campo'
+import { Campo } from './components/Campo'
+import { Seletor } from './components/Seletor'
 import { Cartao } from './components/Cartao'
 import { Capa } from './components/Capa'
 import { Coracao } from './components/Coracao'
@@ -19,6 +20,7 @@ const FILTROS: Aba[] = ([
 
 function Demo() {
   const [ativa, setAtiva] = useState('favoritos')
+  const [ordem, setOrdem] = useState('mais recentes')
   const [nota, setNota] = useState(3.5)
   const [favorito, setFavorito] = useState(true)
   return (
@@ -48,7 +50,7 @@ function Demo() {
           <h2 className="title">campos e seletores</h2>
           <div className="demo__linha">
             <Campo rotulo="buscar" placeholder="título ou autoria" />
-            <Seletor rotulo="ordenar" opcoes={['mais recentes', 'título', 'nota']} />
+            <Seletor rotulo="ordenar" opcoes={['mais recentes', 'título', 'nota']} valor={ordem} aoMudar={setOrdem} />
           </div>
         </Cartao>
         <Cartao costura>
