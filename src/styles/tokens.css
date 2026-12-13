@@ -41,7 +41,7 @@
   --grid-line: rgba(247, 240, 245, 0.06);
   --glow-1: rgba(212, 132, 159, 0.22);
   --glow-2: rgba(140, 123, 174, 0.26);
-  --font-title: 'Caviar Dreams', 'Quicksand', sans-serif;
+  --font-title: 'Gowun Batang', serif;
   --font-title-weight: 400;
   --font-label: 'EB Garamond', serif;
   --label-bump: 2px;            /* a garamond é pequena: some 2px ao tamanho */
@@ -75,7 +75,7 @@
   --grid-line: rgba(255, 46, 151, 0.12);
   --glow-1: rgba(255, 46, 151, 0.22);
   --glow-2: rgba(155, 93, 229, 0.26);
-  --font-title: 'Caviar Dreams', 'Quicksand', sans-serif;
+  --font-title: 'Gowun Batang', serif;
   --font-title-weight: 400;
   --font-label: 'EB Garamond', serif;
   --label-bump: 2px;
@@ -108,8 +108,8 @@
   --grid-line: rgba(127, 163, 255, 0.08);
   --glow-1: rgba(127, 163, 255, 0.22);
   --glow-2: rgba(192, 150, 178, 0.26);
-  --font-title: 'Bricolage Grotesque', sans-serif;
-  --font-title-weight: 300;
+  --font-title: 'Gowun Batang', serif;
+  --font-title-weight: 400;
   --font-label: 'Spline Sans Mono', monospace;
   --label-bump: -4px;           /* a mono é larga: tire 4px do tamanho (mínimo 11px) */
 }
