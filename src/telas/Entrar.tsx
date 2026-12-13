@@ -15,7 +15,8 @@ export function Entrar() {
   const [enviando, setEnviando] = useState(false)
   const [erro, setErro] = useState('')
   const [aviso, setAviso] = useState('')
-  const cadastroAberto = import.meta.env.VITE_CADASTRO_ABERTO === 'true'
+  // o cadastro é aberto; para fechar a tela de criar conta, use VITE_CADASTRO_ABERTO=false
+  const cadastroAberto = import.meta.env.VITE_CADASTRO_ABERTO !== 'false'
 
   if (sessao) return <Navigate to="/" replace />
 

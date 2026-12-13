@@ -135,15 +135,15 @@ test('clique duplo em entrar envia uma vez só', async () => {
   expect(auth.signInWithPassword).toHaveBeenCalledTimes(1)
 })
 
-test('criar conta fica escondido por padrão', async () => {
+test('criar conta fica escondido quando o cadastro é fechado com VITE_CADASTRO_ABERTO=false', async () => {
+  vi.stubEnv('VITE_CADASTRO_ABERTO', 'false')
   prepararSessao(null)
   abrir('/entrar')
   await screen.findByRole('heading', { name: 'entrar' })
   expect(screen.queryByRole('button', { name: 'criar conta' })).toBeNull()
 })
 
-test('criar conta aparece quando o cadastro está aberto e pede confirmação do e-mail', async () => {
-  vi.stubEnv('VITE_CADASTRO_ABERTO', 'true')
+test('criar conta aparece por padrão e pede confirmação do e-mail', async () => {
   prepararSessao(null)
   auth.signUp.mockResolvedValue({ data: { session: null, user: {} }, error: null })
   abrir('/entrar')

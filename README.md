@@ -1,7 +1,3 @@
-<p align="center">
-  <img src="imagens/spheral.png" alt="tela de entrada do spheral: a logo e o formulário de e-mail e senha sobre fundo quadriculado azul-noite" width="720">
-</p>
-
 # spheral
 
 **um caderno de leitura para guardar o que os livros deixam em você.**
@@ -17,4 +13,4 @@ a ideia é simples: terminar um livro sem perder o trecho que marcou, a teoria q
 
 ## em construção
 
-o spheral está no começo e ainda não foi publicado. quando estiver no ar, o link vai aparecer aqui.
+o spheral está no começo, mas já está no ar para quem quiser experimentar: [sspheral.vercel.app](https://sspheral.vercel.app). crie uma conta com e-mail e senha e cadastre seus livros.
