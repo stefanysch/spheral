@@ -82,3 +82,22 @@ test('contarPorFiltro de uma estante vazia dá tudo zero', () => {
   expect(vazio.favoritos).toBe(0)
   for (const situacao of SITUACOES) expect(vazio[situacao]).toBe(0)
 })
+
+test('o progresso bate com a conta exata em todas as páginas', () => {
+  const erradas: string[] = []
+  for (let total = 1; total <= 600; total++) {
+    for (let pagina = 0; pagina <= total; pagina++) {
+      const certo = Number((BigInt(pagina) * 100n) / BigInt(total))
+      if (calcularProgresso(pagina, total).porcentagem !== certo) erradas.push(`${pagina}/${total}`)
+    }
+  }
+  expect(erradas).toEqual([])
+})
+
+test.each([
+  ['título com mais de 300 letras', { titulo: 'a'.repeat(301) }, 'o título pode ter até 300 letras'],
+  ['autoria com mais de 300 letras', { autoria: 'a'.repeat(301) }, 'a autoria pode ter até 300 letras'],
+  ['mais de 100000 páginas', { totalPaginas: 100001 }, 'o total de páginas pode ser até 100000'],
+])('validarLivro recusa %s', (_caso, mudanca, mensagem) => {
+  expect(validarLivro({ titulo: 't', totalPaginas: 10, ...mudanca })).toEqual([mensagem])
+})

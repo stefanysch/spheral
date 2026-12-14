@@ -66,6 +66,7 @@ function paraColunas(mudancas: Mudancas): Record<string, unknown> {
 function mensagemDe(erro: unknown): string {
   const codigo = (erro as { code?: string } | null)?.code
   if (codigo === 'PGRST116') return 'livro não encontrado'
+  if (/limite de livros/.test((erro as { message?: string } | null)?.message ?? '')) return 'a estante chegou ao limite de livros'
   if (codigo === '23514') return 'o banco recusou esses valores, confira os números'
   return traduzirErro(erro)
 }

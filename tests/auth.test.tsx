@@ -143,3 +143,16 @@ test('useSessao cancela a assinatura ao desmontar', async () => {
   unmount()
   expect(cancelar).toHaveBeenCalledOnce()
 })
+
+test('criarConta manda o link de confirmação voltar para o endereço do próprio site', async () => {
+  auth.signUp.mockResolvedValue({ data: { session: null, user: {} }, error: null })
+  await criarConta('a@b.com', 'segredo123')
+  expect(auth.signUp).toHaveBeenCalledWith({ email: 'a@b.com', password: 'segredo123', options: { emailRedirectTo: window.location.origin } })
+})
+
+test.each([
+  ['over_email_send_rate_limit', 'o envio de e-mails atingiu o limite, tente mais tarde'],
+  ['email_address_not_authorized', 'ainda não é possível enviar e-mail para esse endereço'],
+])('traduzirErro explica %s', (code, mensagem) => {
+  expect(traduzirErro({ code, status: 429 })).toBe(mensagem)
+})

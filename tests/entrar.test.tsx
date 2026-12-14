@@ -153,7 +153,7 @@ test('criar conta aparece por padrão e pede confirmação do e-mail', async () 
   preencher('nova@exemplo.com', 'segredo123')
   fireEvent.click(screen.getByRole('button', { name: 'criar conta' }))
   expect((await screen.findByRole('status')).textContent).toBe('confira seu e-mail para confirmar a conta')
-  expect(auth.signUp).toHaveBeenCalledWith({ email: 'nova@exemplo.com', password: 'segredo123' })
+  expect(auth.signUp).toHaveBeenCalledWith({ email: 'nova@exemplo.com', password: 'segredo123', options: { emailRedirectTo: window.location.origin } })
 })
 
 test('sair na estante volta para a tela de entrar', async () => {

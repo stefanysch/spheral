@@ -130,3 +130,12 @@ test('sem login, nada é lido nem criado', async () => {
   expect(lido.data ?? []).toEqual([])
   expect(criado.error?.code).toBe('42501')
 })
+
+test.each([
+  ['título com mais de 300 letras', { titulo: 'a'.repeat(301) }],
+  ['autoria com mais de 300 letras', { autoria: 'a'.repeat(301) }],
+  ['mais de 100000 páginas', { total_paginas: 100001 }],
+])('o banco recusa %s', async (_caso, dados) => {
+  const { error } = await criarLivroDeA(dados)
+  expect(error?.code).toBe('23514')
+})

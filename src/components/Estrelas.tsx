@@ -39,7 +39,7 @@ export function Estrelas({ valor, aoMudar }: Props) {
     )
   }
 
-  // um clique deixa a estrela cheia; clicar de novo na mesma deixa pela metade
+  // clicando na mesma estrela: cheia, depois metade, depois sem nota
   return (
     <span className="estrelas" role="group" aria-label={`nota do livro: ${falar(nota)} de 5`}>
       {POSICOES.map((n) => (
@@ -49,7 +49,7 @@ export function Estrelas({ valor, aoMudar }: Props) {
           className="estrelas__botao"
           aria-label={`${n} ${n === 1 ? 'estrela' : 'estrelas'}`}
           aria-pressed={Math.ceil(nota) === n}
-          onClick={() => aoMudar(nota === n ? n - 0.5 : n)}
+          onClick={() => aoMudar(nota === n ? n - 0.5 : nota === n - 0.5 ? 0 : n)}
         >
           <Estrela estado={estadoDe(n)} />
         </button>

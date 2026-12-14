@@ -236,3 +236,23 @@ test('ao editar, escolher relendo zera o campo da página', async () => {
   fireEvent.click(janela.getByRole('option', { name: 'relendo' }))
   expect((janela.getByLabelText('parei na página') as HTMLInputElement).value).toBe('0')
 })
+
+test('na edição, apagar o campo da página não zera o progresso: pede o número', async () => {
+  abrir()
+  await pronta()
+  fireEvent.click(within(cartao('dom casmurro')).getByRole('button', { name: 'editar' }))
+  const janela = within(screen.getByRole('dialog', { name: 'editar livro' }))
+  fireEvent.change(janela.getByLabelText('parei na página'), { target: { value: '' } })
+  fireEvent.click(janela.getByRole('button', { name: 'salvar' }))
+  expect(janela.getByRole('alert').textContent).toMatch(/página atual/)
+  expect(atualizar).not.toHaveBeenCalled()
+})
+
+test('clicar fora da janela não fecha nem perde o que foi digitado', async () => {
+  abrir()
+  await pronta()
+  fireEvent.click(screen.getByRole('button', { name: '+ novo livro' }))
+  preencher('título', 'iracema')
+  fireEvent.mouseDown(screen.getByRole('dialog').parentElement as HTMLElement)
+  expect((screen.getByLabelText('título') as HTMLInputElement).value).toBe('iracema')
+})

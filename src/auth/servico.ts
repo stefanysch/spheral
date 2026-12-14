@@ -10,6 +10,8 @@ const MENSAGENS: Record<string, string> = {
   email_not_confirmed: 'confirme seu e-mail antes de entrar',
   signup_disabled: 'o cadastro está fechado',
   over_request_rate_limit: 'muitas tentativas, espere um pouco',
+  over_email_send_rate_limit: 'o envio de e-mails atingiu o limite, tente mais tarde',
+  email_address_not_authorized: 'ainda não é possível enviar e-mail para esse endereço',
 }
 
 const SEM_CONEXAO = 'sem conexão, tente de novo'
@@ -45,7 +47,7 @@ export async function entrar(email: string, senha: string): Promise<void> {
 }
 
 export async function criarConta(email: string, senha: string): Promise<{ precisaConfirmar: boolean }> {
-  const { data } = await executar(() => supabase.auth.signUp({ email, password: senha }))
+  const { data } = await executar(() => supabase.auth.signUp({ email, password: senha, options: { emailRedirectTo: window.location.origin } }))
   return { precisaConfirmar: !data.session }
 }
 

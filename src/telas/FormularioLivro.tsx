@@ -2,7 +2,7 @@ import { useState, type FormEvent } from 'react'
 import { Botao } from '../components/Botao'
 import { Campo } from '../components/Campo'
 import { Seletor } from '../components/Seletor'
-import { validarLivro } from '../livros/regras'
+import { LIMITE_TEXTO, validarLivro } from '../livros/regras'
 import { SITUACOES, type Livro, type NovoLivro, type Situacao } from '../livros/tipos'
 
 type Props = {
@@ -26,7 +26,8 @@ export function FormularioLivro({ livro, aoSalvar, aoCancelar }: Props) {
     const dados: NovoLivro = {
       titulo: titulo.trim(),
       totalPaginas: total.trim() === '' ? NaN : Number(total),
-      paginaAtual: pagina.trim() === '' ? 0 : Number(pagina),
+      // livro novo sem página começa do zero; na edição, campo vazio é erro (não apaga o progresso)
+      paginaAtual: pagina.trim() === '' ? (livro ? NaN : 0) : Number(pagina),
       situacao,
       ...(autoria.trim() ? { autoria: autoria.trim() } : {}),
     }
@@ -48,8 +49,8 @@ export function FormularioLivro({ livro, aoSalvar, aoCancelar }: Props) {
 
   return (
     <form className="formulario" onSubmit={enviar} noValidate>
-      <Campo rotulo="título" value={titulo} onChange={(e) => setTitulo(e.target.value)} />
-      <Campo rotulo="autoria" value={autoria} onChange={(e) => setAutoria(e.target.value)} />
+      <Campo rotulo="título" maxLength={LIMITE_TEXTO} value={titulo} onChange={(e) => setTitulo(e.target.value)} />
+      <Campo rotulo="autoria" maxLength={LIMITE_TEXTO} value={autoria} onChange={(e) => setAutoria(e.target.value)} />
       <div className="formulario__par">
         <Campo rotulo="total de páginas" type="number" inputMode="numeric" min={1} value={total} onChange={(e) => setTotal(e.target.value)} />
         <Campo rotulo="parei na página" type="number" inputMode="numeric" min={0} value={pagina} onChange={(e) => setPagina(e.target.value)} />

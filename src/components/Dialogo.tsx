@@ -11,8 +11,9 @@ export function Dialogo({ titulo, aoFechar, children }: Props) {
     if (evento.key === 'Escape') aoFechar()
   }
 
+  // clicar fora não fecha: perderia o que foi digitado
   return (
-    <div className="dialogo__fundo" onMouseDown={(evento) => evento.target === evento.currentTarget && aoFechar()}>
+    <div className="dialogo__fundo">
       <div ref={janela} className="dialogo" role="dialog" aria-modal="true" aria-label={titulo} tabIndex={-1} onKeyDown={aoTeclar}>
         <Cartao costura className="dialogo__cartao">
           <h2 className="title dialogo__titulo">{titulo}</h2>

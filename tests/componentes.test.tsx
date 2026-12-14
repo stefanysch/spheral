@@ -79,7 +79,9 @@ test.each([
   // nota atual, estrela clicada, nova nota
   [0, '4 estrelas', 4],
   [4, '4 estrelas', 3.5],
-  [3.5, '4 estrelas', 4],
+  [3.5, '4 estrelas', 0],
+  [0.5, '1 estrela', 0],
+  [0, '1 estrela', 1],
   [3.5, '2 estrelas', 2],
   [1, '1 estrela', 0.5],
 ])('com nota %s, clicar em %s dá %s', (valor, nome, esperado) => {
