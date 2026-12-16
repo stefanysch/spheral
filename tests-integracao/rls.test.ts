@@ -139,3 +139,99 @@ test.each([
   const { error } = await criarLivroDeA(dados)
   expect(error?.code).toBe('23514')
 })
+
+// ---- anotações ----
+
+/** cria um livro (e o caderno dele, pelo gatilho) para a pessoa `de` e devolve o id do caderno */
+async function cadernoDe(de: { cliente: SupabaseClient }) {
+  const { data: livro, error } = await de.cliente.from('livros').insert({ titulo: 'livro de teste', total_paginas: 300 }).select().single()
+  if (error || !livro) throw new Error(`não consegui criar o livro de teste: ${error?.message}`)
+  if (de === a) criados.push(livro.id)
+  else outrosCriados.push(livro.id)
+  const { data: caderno } = await de.cliente.from('cadernos').select('id').eq('livro_id', livro.id).single()
+  return { livroId: livro.id as string, cadernoId: caderno!.id as string }
+}
+
+const outrosCriados: string[] = []
+afterAll(async () => {
+  if (outrosCriados.length) await b.cliente.from('livros').delete().in('id', outrosCriados)
+})
+
+const NOTA = { tipo: 'trecho', pagina: 42, texto: 'capitu, no fundo, já era assim', intensidade: 3 }
+
+async function criarAnotacaoDeA(dados: Record<string, unknown> = {}) {
+  const { cadernoId } = await cadernoDe(a)
+  const { data, error } = await a.cliente.from('anotacoes').insert({ caderno_id: cadernoId, ...NOTA, ...dados }).select().single()
+  return { data, error, cadernoId }
+}
+
+test('a cria anotação no próprio caderno', async () => {
+  const { data, error } = await criarAnotacaoDeA()
+  expect(error).toBeNull()
+  expect(data?.dono).toBe(a.id)
+  expect(data?.intensidade).toBe(3)
+})
+
+test('b não lista, muda nem apaga a anotação de a', async () => {
+  const { data } = await criarAnotacaoDeA()
+  const { data: lista } = await b.cliente.from('anotacoes').select().eq('id', data!.id)
+  const mudou = await b.cliente.from('anotacoes').update({ texto: 'invadido' }).eq('id', data!.id).select()
+  const apagou = await b.cliente.from('anotacoes').delete().eq('id', data!.id).select()
+  expect(lista).toEqual([])
+  expect(mudou.data ?? []).toEqual([])
+  expect(apagou.data ?? []).toEqual([])
+  const { data: intacta } = await a.cliente.from('anotacoes').select().eq('id', data!.id).single()
+  expect(intacta?.texto).toBe(NOTA.texto)
+})
+
+test('b não cria anotação no caderno de a, nem com dono b', async () => {
+  const { cadernoId } = await cadernoDe(a)
+  const { error } = await b.cliente.from('anotacoes').insert({ caderno_id: cadernoId, ...NOTA, dono: b.id })
+  expect(error?.code).toBe('42501')
+})
+
+test('b não cria anotação com dono de a', async () => {
+  const { cadernoId } = await cadernoDe(b)
+  const { error } = await b.cliente.from('anotacoes').insert({ caderno_id: cadernoId, ...NOTA, dono: a.id })
+  expect(error?.code).toBe('42501')
+})
+
+test('a não move a anotação para o caderno de b', async () => {
+  const { data } = await criarAnotacaoDeA()
+  const { cadernoId: deB } = await cadernoDe(b)
+  const { data: movida, error } = await a.cliente.from('anotacoes').update({ caderno_id: deB }).eq('id', data!.id).select()
+  expect(error?.code === '42501' || (movida ?? []).length === 0).toBe(true)
+  const { data: intacta } = await a.cliente.from('anotacoes').select('caderno_id').eq('id', data!.id).single()
+  expect(intacta?.caderno_id).toBe(data!.caderno_id)
+})
+
+test('anon não lê nem escreve anotações', async () => {
+  const anonimo = novoCliente()
+  const lendo = await anonimo.from('anotacoes').select()
+  const { cadernoId } = await cadernoDe(a)
+  const escrevendo = await anonimo.from('anotacoes').insert({ caderno_id: cadernoId, ...NOTA })
+  expect(lendo.error?.code).toBe('42501')
+  expect(escrevendo.error?.code).toBe('42501')
+})
+
+test('excluir o livro apaga as anotações dele', async () => {
+  const { data, cadernoId } = await criarAnotacaoDeA()
+  const { data: caderno } = await a.cliente.from('cadernos').select('livro_id').eq('id', cadernoId).single()
+  await a.cliente.from('livros').delete().eq('id', caderno!.livro_id)
+  const { data: restou } = await a.cliente.from('anotacoes').select().eq('id', data!.id)
+  expect(restou).toEqual([])
+})
+
+test.each([
+  ['tipo que não existe', { tipo: 'ideia' }],
+  ['intensidade 0', { intensidade: 0 }],
+  ['intensidade 6', { intensidade: 6 }],
+  ['texto vazio', { texto: '' }],
+  ['texto só com espaços', { texto: '   ' }],
+  ['texto com 5001 letras', { texto: 'a'.repeat(5001) }],
+  ['página 100001', { pagina: 100001 }],
+  ['página negativa', { pagina: -1 }],
+])('o banco recusa anotação com %s', async (_caso, dados) => {
+  const { error } = await criarAnotacaoDeA(dados)
+  expect(error?.code).toBe('23514')
+})
