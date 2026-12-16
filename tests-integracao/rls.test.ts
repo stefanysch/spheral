@@ -235,3 +235,9 @@ test.each([
   const { error } = await criarAnotacaoDeA(dados)
   expect(error?.code).toBe('23514')
 })
+
+test('a anotação pode ficar sem intensidade', async () => {
+  const { data, error } = await criarAnotacaoDeA({ intensidade: null })
+  expect(error).toBeNull()
+  expect(data?.intensidade).toBeNull()
+})

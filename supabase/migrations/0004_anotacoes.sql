@@ -9,7 +9,7 @@ create table public.anotacoes (
   tipo text not null,
   pagina integer not null,
   texto text not null,
-  intensidade integer not null,
+  intensidade integer, -- opcional: vazia quando a pessoa não marca
   criado_em timestamptz not null default now(),
   atualizado_em timestamptz not null default now(),
   constraint tipo_possivel check (tipo in ('trecho', 'anotação', 'palavra nova')),
