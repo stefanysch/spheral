@@ -176,3 +176,14 @@ input[type="number"].input::-webkit-inner-spin-button, input[type="number"].inpu
 .folha-anotacao .intensidade__quadrado { color: var(--paper-ink); opacity: 0.5; }
 .folha-anotacao .intensidade__quadrado--cheio { color: var(--accent-strong); opacity: 1; }
 .demo__linha + .folha-anotacao { margin-top: var(--space-6); }
+
+/* tela de nova anotação: formulário à esquerda, prévia da folha à direita */
+.nova-anotacao__cabecalho { display: flex; flex-direction: column; gap: var(--space-2); }
+.nova-anotacao__livro { margin: 0; color: var(--text-muted); font-family: var(--font-label); font-size: max(11px, calc(15px + var(--label-bump))); }
+.nova-anotacao__area { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-6); align-items: start; }
+.nova-anotacao__previa { position: sticky; top: var(--space-5); padding-top: var(--space-3); }
+.nova-anotacao__tipos { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.tab[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+.campo__texto { height: auto; min-height: 200px; padding-top: var(--space-3); padding-bottom: var(--space-3); resize: vertical; line-height: 1.5; }
+.nova-anotacao__contador { margin: 0; align-self: flex-end; font-family: var(--font-label); font-size: max(11px, calc(13px + var(--label-bump))); color: var(--text-muted); }
+@media (max-width: 960px) { .nova-anotacao__area { grid-template-columns: minmax(0, 1fr); } .nova-anotacao__previa { position: static; } }
