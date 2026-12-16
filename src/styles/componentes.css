@@ -155,3 +155,24 @@ body { margin: 0; background: var(--bg); }
 /* campo de número sem as setinhas do navegador */
 input[type="number"].input { appearance: textfield; }
 input[type="number"].input::-webkit-inner-spin-button, input[type="number"].input::-webkit-outer-spin-button { appearance: none; margin: 0; }
+
+/* intensidade de 1 a 5: cinco quadrados, os de baixo até o valor ficam cheios */
+.intensidade { display: inline-flex; gap: var(--space-1); }
+.intensidade__quadrado { display: inline-block; width: 16px; height: 16px; border: 1px solid currentColor; color: var(--text-muted); background: none; }
+.intensidade__quadrado--cheio { background: currentColor; color: var(--accent); }
+.intensidade__botao { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border-radius: var(--radius-control); font-family: var(--font-label); font-size: max(11px, calc(15px + var(--label-bump))); color: var(--text); background: var(--surface-2); border: 1px solid var(--line); cursor: pointer; }
+.intensidade__botao.intensidade__quadrado--cheio { color: var(--on-accent); background: var(--accent); border-color: var(--accent); }
+.intensidade__botao[aria-pressed="true"] { outline: 2px solid var(--accent-soft); outline-offset: 2px; }
+.intensidade__botao:focus-visible { outline: 2px solid var(--accent-soft); outline-offset: 2px; }
+
+/* folha de uma anotação: papel claro, cantos retos, fita adesiva nos cantos de cima */
+.folha-anotacao { position: relative; display: flex; flex-direction: column; gap: var(--space-4); min-height: 160px; padding: var(--space-6); border-radius: var(--radius-card); }
+.folha-anotacao::before, .folha-anotacao::after { content: ""; position: absolute; width: 72px; height: 20px; background: repeating-linear-gradient(135deg, var(--highlight) 0 8px, var(--violet) 8px 16px); opacity: 0.85; }
+.folha-anotacao::before { top: -6px; left: -14px; transform: rotate(-35deg); }
+.folha-anotacao::after { top: -6px; right: -14px; transform: rotate(35deg); }
+.folha-anotacao__cabecalho { margin: 0; }
+.folha-anotacao__texto { margin: 0; font-family: var(--font-label); font-size: max(11px, calc(16px + var(--label-bump))); line-height: 32px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.folha-anotacao__vazio { margin: 0; font-family: var(--font-label); font-size: max(11px, calc(15px + var(--label-bump))); line-height: 32px; opacity: 0.6; }
+.folha-anotacao .intensidade__quadrado { color: var(--paper-ink); opacity: 0.5; }
+.folha-anotacao .intensidade__quadrado--cheio { color: var(--accent-strong); opacity: 1; }
+.demo__linha + .folha-anotacao { margin-top: var(--space-6); }

@@ -10,6 +10,8 @@ import { Cartao } from './components/Cartao'
 import { Capa } from './components/Capa'
 import { Coracao } from './components/Coracao'
 import { Estrelas } from './components/Estrelas'
+import { FolhaAnotacao } from './components/FolhaAnotacao'
+import { Intensidade } from './components/Intensidade'
 import { Progresso } from './components/Progresso'
 import { Logo } from './components/Logo'
 
@@ -23,6 +25,7 @@ function Demo() {
   const [ordem, setOrdem] = useState('mais recentes')
   const [nota, setNota] = useState(3.5)
   const [favorito, setFavorito] = useState(true)
+  const [intensidade, setIntensidade] = useState<number | null>(3)
   return (
     <main className="demo bg-spheral">
       <div className="demo__conteudo">
@@ -68,6 +71,15 @@ function Demo() {
             <Coracao ativo={favorito} aoMudar={setFavorito} />
             <Coracao ativo={false} />
           </div>
+        </Cartao>
+        <Cartao>
+          <h2 className="title">intensidade e folha de anotação</h2>
+          <div className="demo__linha">
+            <Intensidade valor={intensidade} aoMudar={setIntensidade} />
+            <Intensidade valor={4} />
+            <Intensidade valor={null} />
+          </div>
+          <FolhaAnotacao tipo="trecho" pagina={42} texto={'capitu, no fundo, já era capitu\nmuito antes de mim'} intensidade={intensidade} />
         </Cartao>
         <Cartao>
           <h2 className="title">capas</h2>
