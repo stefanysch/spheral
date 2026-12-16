@@ -187,3 +187,12 @@ input[type="number"].input::-webkit-inner-spin-button, input[type="number"].inpu
 .campo__texto { height: auto; min-height: 200px; padding-top: var(--space-3); padding-bottom: var(--space-3); resize: vertical; line-height: 1.5; }
 .nova-anotacao__contador { margin: 0; align-self: flex-end; font-family: var(--font-label); font-size: max(11px, calc(13px + var(--label-bump))); color: var(--text-muted); }
 @media (max-width: 960px) { .nova-anotacao__area { grid-template-columns: minmax(0, 1fr); } .nova-anotacao__previa { position: static; } }
+
+/* anotações no caderno do livro */
+.caderno__filtros { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4); }
+.caderno__filtros .btn { display: inline-flex; align-items: center; text-decoration: none; }
+.caderno__intensidade { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
+.caderno__lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: var(--space-6); padding-top: var(--space-3); }
+.anotacao-item { display: flex; flex-direction: column; gap: var(--space-3); min-width: 0; }
+.anotacao-item__acoes { display: flex; gap: var(--space-3); justify-content: flex-end; }
+.anotacao-item__acoes .btn { display: inline-flex; align-items: center; text-decoration: none; }

@@ -10,9 +10,14 @@ import type { Mudancas } from '../livros/api'
 import { validarLivro } from '../livros/regras'
 import { SITUACOES, type Livro, type Situacao } from '../livros/tipos'
 
-type Props = { livro: Livro; aoMudar: (mudancas: Mudancas) => Promise<void> }
+type Props = {
+  livro: Livro
+  aoMudar: (mudancas: Mudancas) => Promise<void>
+  /** quantas anotações o caderno tem; vazio enquanto ainda carrega */
+  totalAnotacoes: number | null
+}
 
-export function FichaLivro({ livro, aoMudar }: Props) {
+export function FichaLivro({ livro, aoMudar, totalAnotacoes }: Props) {
   const [pagina, setPagina] = useState(String(livro.paginaAtual))
   const [erro, setErro] = useState('')
   const [salvando, setSalvando] = useState(false)
@@ -67,8 +72,7 @@ export function FichaLivro({ livro, aoMudar }: Props) {
         </div>
 
         <dl className="ficha__numeros">
-          <div><dd className="title">0</dd><dt className="label">anotações</dt></div>
-          <div><dd className="title">–</dd><dt className="label">intensidade média</dt></div>
+          <div><dd className="title">{totalAnotacoes ?? '–'}</dd><dt className="label">anotações</dt></div>
         </dl>
 
         {erro && <p role="alert" className="erro">{erro}</p>}

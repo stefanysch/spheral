@@ -7,8 +7,8 @@ a ideia é simples: terminar um livro sem perder o trecho que marcou, a teoria q
 ## o que vem por aí
 
 - **sua estante:** o que está lendo, o que quer ler, os lidos, os favoritos e até os abandonados
-- **um caderno para cada livro:** trechos, emoções, teorias, palavras novas e bilhetinhos pessoais
-- **o clima da leitura:** como você estava se sentindo, onde estava lendo e que música tocava
+- **um caderno para cada livro:** trechos, anotações e palavras novas, cada uma com a página e, se você quiser, uma intensidade de 1 a 5
+- **o clima da leitura:** a intensidade de cada anotação e, mais para a frente, a música de cada caderno
 - **seu progresso:** a página em que parou e quanto falta
 
 ## em construção

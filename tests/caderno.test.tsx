@@ -8,17 +8,35 @@ vi.mock('../src/livros/api', async (original) => ({
   buscarLivro: vi.fn(),
   atualizarLivro: vi.fn(),
 }))
+vi.mock('../src/anotacoes/api', () => ({
+  listarAnotacoes: vi.fn(),
+  excluirAnotacao: vi.fn(),
+}))
 vi.mock('../src/auth/servico', async (original) => ({
   ...(await original<typeof import('../src/auth/servico')>()),
   sair: vi.fn(),
 }))
 
+import { excluirAnotacao, listarAnotacoes } from '../src/anotacoes/api'
+import type { Anotacao } from '../src/anotacoes/tipos'
 import { atualizarLivro, buscarLivro } from '../src/livros/api'
 import type { Livro } from '../src/livros/tipos'
 import { Caderno } from '../src/telas/Caderno'
 
 const buscar = buscarLivro as unknown as Mock
 const atualizar = atualizarLivro as unknown as Mock
+const listar = listarAnotacoes as unknown as Mock
+const excluir = excluirAnotacao as unknown as Mock
+
+const nota = (id: string, extra: Partial<Anotacao> = {}): Anotacao => ({
+  id, cadernoId: 'c1', tipo: 'trecho', pagina: 10, texto: `texto ${id}`, intensidade: 3,
+  criadoEm: '2026-12-16T10:00:00Z', atualizadoEm: '2026-12-16T10:00:00Z', ...extra,
+})
+const TRES = [
+  nota('b', { tipo: 'palavra nova', pagina: 50, intensidade: 5 }),
+  nota('a', { tipo: 'trecho', pagina: 10, intensidade: 3 }),
+  nota('c', { tipo: 'trecho', pagina: 90, intensidade: 5 }),
+]
 
 const DOM: Livro = {
   id: 'abc', titulo: 'dom casmurro', autoria: 'machado de assis', totalPaginas: 300, paginaAtual: 186,
@@ -31,6 +49,8 @@ const abrir = (caminho = '/livros/abc') =>
       <Routes>
         <Route path="/" element={<p>tela da estante</p>} />
         <Route path="/livros/:id" element={<Caderno />} />
+        <Route path="/livros/:id/anotar" element={<p>tela de nova anotação</p>} />
+        <Route path="/livros/:id/anotacoes/:notaId" element={<p>tela de editar anotação</p>} />
       </Routes>
     </MemoryRouter>,
   )
@@ -38,7 +58,10 @@ const abrir = (caminho = '/livros/abc') =>
 beforeEach(() => {
   buscar.mockReset()
   atualizar.mockReset()
+  listar.mockReset()
+  excluir.mockReset()
   buscar.mockResolvedValue(DOM)
+  listar.mockResolvedValue([])
 })
 afterEach(cleanup)
 
@@ -53,7 +76,7 @@ test('abrir /livros/<id> mostra a ficha', async () => {
   expect(screen.getByRole('tab', { name: 'anotações' })).toBeTruthy()
   expect(screen.getByText('ainda sem anotações')).toBeTruthy()
   const tipos = within(screen.getByRole('tablist', { name: 'filtro por tipo de anotação' })).getAllByRole('tab')
-  expect(tipos.map((t) => t.textContent)).toEqual(['todas · 0', 'trecho · 0', 'emoção · 0', 'teoria · 0', 'palavra nova · 0', 'pessoal · 0'])
+  expect(tipos.map((t) => t.textContent)).toEqual(['todas · 0', 'trecho · 0', 'anotação · 0', 'palavra nova · 0'])
 })
 
 test('id inexistente ou de outra pessoa mostra "livro não encontrado"', async () => {
@@ -169,4 +192,138 @@ test('se o banco recusar o relendo, a página volta ao que era, também no campo
   expect(await screen.findByRole('alert')).toBeTruthy()
   expect(screen.getByText('p. 186 de 300 · 62%')).toBeTruthy()
   expect((screen.getByLabelText('parei na página') as HTMLInputElement).value).toBe('186')
+})
+
+// ---- anotações no caderno ----
+
+const abas = (nome: string) => within(screen.getByRole('tablist', { name: nome })).getAllByRole('tab').map((a) => a.textContent)
+const abaTipo = (nome: string) => within(screen.getByRole('tablist', { name: 'filtro por tipo de anotação' })).getByRole('tab', { name: new RegExp(`^${nome}`) })
+const abaIntensidade = (n: string) => within(screen.getByRole('tablist', { name: 'filtro por intensidade' })).getByRole('tab', { name: n })
+const textosDaLista = () => Array.from(document.querySelectorAll('.folha-anotacao__texto')).map((e) => e.textContent)
+
+test('a ficha mostra a contagem real de anotações e não tem mais média de intensidade', async () => {
+  listar.mockResolvedValue(TRES)
+  abrir()
+  await screen.findByText('texto a')
+  const ficha = screen.getByRole('region', { name: 'ficha do livro' })
+  expect(within(ficha).getByText('3').nextElementSibling?.textContent).toBe('anotações')
+  expect(within(ficha).queryByText('intensidade média')).toBeNull()
+})
+
+test('sem anotações a ficha mostra 0', async () => {
+  abrir()
+  await screen.findByText('ainda sem anotações')
+  const ficha = screen.getByRole('region', { name: 'ficha do livro' })
+  expect(within(ficha).getByText('0').nextElementSibling?.textContent).toBe('anotações')
+})
+
+test('as abas de tipo são todas, trecho, anotação e palavra nova, com contagem', async () => {
+  listar.mockResolvedValue(TRES)
+  abrir()
+  await screen.findByText('texto a')
+  expect(abas('filtro por tipo de anotação')).toEqual(['todas · 3', 'trecho · 2', 'anotação · 0', 'palavra nova · 1'])
+  expect(listar).toHaveBeenCalledWith('c1')
+})
+
+test('lista as anotações ordenadas, cada uma com "p. N · tipo", texto e intensidade', async () => {
+  listar.mockResolvedValue([TRES[2], TRES[0], TRES[1]])
+  abrir()
+  await screen.findByText('texto a')
+  expect(textosDaLista()).toEqual(['texto a', 'texto b', 'texto c'])
+  expect(screen.getByText('p. 10 · trecho')).toBeTruthy()
+  expect(screen.getByText('p. 50 · palavra nova')).toBeTruthy()
+  expect(screen.getAllByRole('img', { name: 'intensidade: 5 de 5' })).toHaveLength(2)
+})
+
+test('filtrar por tipo e por intensidade mostra só as combinações', async () => {
+  listar.mockResolvedValue(TRES)
+  abrir()
+  await screen.findByText('texto a')
+  fireEvent.click(abaTipo('trecho'))
+  expect(textosDaLista()).toEqual(['texto a', 'texto c'])
+  fireEvent.click(abaIntensidade('5'))
+  expect(textosDaLista()).toEqual(['texto c'])
+  fireEvent.click(abaTipo('todas'))
+  expect(textosDaLista()).toEqual(['texto b', 'texto c'])
+})
+
+test('as contagens dos tipos não mudam com o filtro de intensidade', async () => {
+  listar.mockResolvedValue(TRES)
+  abrir()
+  await screen.findByText('texto a')
+  fireEvent.click(abaIntensidade('3'))
+  expect(abas('filtro por tipo de anotação')).toEqual(['todas · 3', 'trecho · 2', 'anotação · 0', 'palavra nova · 1'])
+})
+
+test('filtro sem resultado mostra "nenhuma anotação aqui"', async () => {
+  listar.mockResolvedValue(TRES)
+  abrir()
+  await screen.findByText('texto a')
+  fireEvent.click(abaTipo('anotação'))
+  expect(screen.getByText('nenhuma anotação aqui')).toBeTruthy()
+  expect(screen.queryByText('ainda sem anotações')).toBeNull()
+})
+
+test('anotações sem intensidade aparecem em "todas" e não nos filtros de 1 a 5', async () => {
+  listar.mockResolvedValue([nota('x', { intensidade: null }), nota('y', { pagina: 20, intensidade: 2 })])
+  abrir()
+  await screen.findByText('texto x')
+  expect(textosDaLista()).toEqual(['texto x', 'texto y'])
+  fireEvent.click(abaIntensidade('2'))
+  expect(textosDaLista()).toEqual(['texto y'])
+})
+
+test('o link "+ nova anotação" leva a /livros/<id>/anotar', async () => {
+  abrir()
+  await screen.findByText('ainda sem anotações')
+  fireEvent.click(screen.getByRole('link', { name: '+ nova anotação' }))
+  expect(await screen.findByText('tela de nova anotação')).toBeTruthy()
+})
+
+test('editar leva a /livros/<id>/anotacoes/<notaId>', async () => {
+  listar.mockResolvedValue([nota('a')])
+  abrir()
+  await screen.findByText('texto a')
+  fireEvent.click(screen.getByRole('link', { name: 'editar' }))
+  expect(await screen.findByText('tela de editar anotação')).toBeTruthy()
+})
+
+test('excluir pede confirmação, só apaga ao confirmar e atualiza lista e contagens', async () => {
+  listar.mockResolvedValue(TRES)
+  excluir.mockResolvedValue(undefined)
+  abrir()
+  await screen.findByText('texto a')
+  fireEvent.click(screen.getAllByRole('button', { name: 'excluir' })[0])
+  expect(screen.getByRole('dialog', { name: 'excluir anotação?' })).toBeTruthy()
+  expect(excluir).not.toHaveBeenCalled()
+  fireEvent.click(screen.getByRole('button', { name: 'cancelar' }))
+  expect(screen.queryByRole('dialog')).toBeNull()
+  expect(excluir).not.toHaveBeenCalled()
+
+  fireEvent.click(screen.getAllByRole('button', { name: 'excluir' })[0])
+  fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'excluir' }))
+  await waitFor(() => expect(screen.queryByText('texto a')).toBeNull())
+  expect(excluir).toHaveBeenCalledWith('a')
+  expect(abas('filtro por tipo de anotação')).toEqual(['todas · 2', 'trecho · 1', 'anotação · 0', 'palavra nova · 1'])
+  expect(screen.queryByRole('dialog')).toBeNull()
+})
+
+test('erro ao excluir mostra o motivo e mantém a anotação', async () => {
+  listar.mockResolvedValue([nota('a')])
+  excluir.mockRejectedValue(new Error('anotação não encontrada'))
+  abrir()
+  await screen.findByText('texto a')
+  fireEvent.click(screen.getByRole('button', { name: 'excluir' }))
+  fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'excluir' }))
+  expect((await screen.findByRole('alert')).textContent).toContain('anotação não encontrada')
+  expect(screen.getByText('texto a')).toBeTruthy()
+})
+
+test('falha ao carregar as anotações mostra o motivo e "tentar de novo"', async () => {
+  listar.mockRejectedValueOnce(new Error('sem conexão com a internet'))
+  abrir()
+  expect((await screen.findByRole('alert')).textContent).toContain('sem conexão com a internet')
+  listar.mockResolvedValue([nota('a')])
+  fireEvent.click(screen.getByRole('button', { name: 'tentar de novo' }))
+  expect(await screen.findByText('texto a')).toBeTruthy()
 })
